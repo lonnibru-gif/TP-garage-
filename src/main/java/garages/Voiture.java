@@ -39,6 +39,7 @@ public class Voiture {
 	 */
 	public void entreAuGarage(Garage g) throws IllegalStateException {
 		if (estDansUnGarage()) {
+			// Et si la voiture est déjà dans un garage ?
 			throw new IllegalStateException("La voiture est déjà dans un garage");
 		}
 			stationnements.add(new Stationnement(this,g));
@@ -54,6 +55,8 @@ public class Voiture {
 		if (!estDansUnGarage()) {
 			throw new IllegalStateException("La voiture n'est pas dans un garage");
 		}
+		// Trouver le dernier stationnement de la voiture
+		// Terminer ce stationnement
 		Stationnement dernier = stationnements.get(stationnements.size()-1);
 		dernier.terminer();
 	}
@@ -80,6 +83,7 @@ public class Voiture {
 		if (stationnements.isEmpty()) {
 			return false;
 		}
+		// Vrai si il y a des stationnements et le dernier stationnement est en cours
 		Stationnement dernier = stationnements.get(stationnements.size()-1);
 		return dernier.estEnCours();
 	}
@@ -103,6 +107,7 @@ public class Voiture {
 	 */
 
 	public void imprimeStationnements(PrintStream out) {
+		// Utiliser les méthodes toString() de Garage et Stationnement
 		for (Garage garage : garagesVisites()){
 			out.println(garage + ":");
 			for (Stationnement s : stationnements){
